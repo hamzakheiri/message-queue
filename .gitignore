@@ -1,0 +1,62 @@
+# Generated Documents
+shared-documents/
+*.txt
+*.pdf
+
+# Java
+*.class
+*.jar
+*.war
+*.ear
+target/
+build/
+out/
+*.iml
+.idea/
+.gradle/
+gradle/
+gradlew
+gradlew.bat
+
+# Maven
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Spring Boot
+.springBeans
+spring-boot-*.log
+
+# IDE
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+logs/
+*.log
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Docker
+.docker/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Environment
+.env
+.env.local
+
