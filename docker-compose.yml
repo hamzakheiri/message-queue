@@ -1,6 +1,7 @@
 version: '3.8'
 
 services:
+  # RabbitMQ Message Broker
   rabbitmq:
     image: rabbitmq:3.13-management
     container_name: message-queue-rabbitmq
@@ -20,9 +21,127 @@ services:
       timeout: 5s
       retries: 5
 
+  # Spring Boot Producer Web Application
+  producer:
+    image: maven:3.9-eclipse-temurin-17
+    container_name: producer
+    working_dir: /app
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./producer:/app
+    command: mvn spring-boot:run
+    environment:
+      - SPRING_RABBITMQ_HOST=rabbitmq
+      - SPRING_RABBITMQ_PORT=5672
+      - SPRING_RABBITMQ_USERNAME=admin
+      - SPRING_RABBITMQ_PASSWORD=admin
+    networks:
+      - message-queue-network
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    restart: unless-stopped
+
+  # Social Assistance Consumers
+  food-consumer:
+    image: maven:3.9-eclipse-temurin-17
+    container_name: food-consumer
+    working_dir: /app
+    volumes:
+      - ./consumers/foodApplicationGenerator:/app
+      - ./output:/app/output
+      - maven-cache-food:/home/maven/.m2
+    command: mvn clean compile exec:java -Dexec.mainClass="fr._42.consumer.FoodConsumer"
+    environment:
+      - RABBITMQ_HOST=rabbitmq
+      - MAVEN_CONFIG=/home/maven/.m2
+    networks:
+      - message-queue-network
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      producer:
+        condition: service_healthy
+    restart: unless-stopped
+
+  financial-consumer:
+    image: maven:3.9-eclipse-temurin-17
+    container_name: financial-consumer
+    working_dir: /app
+    volumes:
+      - ./consumers/financialAssistanceApplicationGenerator:/app
+      - ./output:/app/output
+      - maven-cache-financial:/home/maven/.m2
+    command: mvn compile exec:java -Dexec.mainClass="fr._42.consumer.FinancialAssistanceApplicationGenerator"
+    environment:
+      - RABBITMQ_HOST=rabbitmq
+      - MAVEN_CONFIG=/home/maven/.m2
+    networks:
+      - message-queue-network
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      producer:
+        condition: service_healthy
+    restart: unless-stopped
+
+  transportation-consumer:
+    image: maven:3.9-eclipse-temurin-17
+    container_name: transportation-consumer
+    working_dir: /app
+    volumes:
+      - ./consumers/transportationCostsApplicationGenerator:/app
+      - ./output:/app/output
+      - maven-cache-transportation:/home/maven/.m2
+    command: mvn compile exec:java -Dexec.mainClass="fr._42.consumer.Main"
+    environment:
+      - RABBITMQ_HOST=rabbitmq
+      - MAVEN_CONFIG=/home/maven/.m2
+    networks:
+      - message-queue-network
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      producer:
+        condition: service_healthy
+    restart: unless-stopped
+
+# grant-other-documents-consumer
+  consent-consumer:
+    image: maven:3.9-eclipse-temurin-17
+    container_name: consent-consumer
+    working_dir: /app
+    volumes:
+      - ./consumers/ConsentGenerator:/app
+      - ./output:/app/output
+      - maven-cache-consent:/home/maven/.m2
+    command: mvn compile exec:java -Dexec.mainClass="fr._42.consumer.Main"
+    environment:
+      - RABBITMQ_HOST=rabbitmq
+      - MAVEN_CONFIG=/home/maven/.m2
+    networks:
+      - message-queue-network
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      producer:
+        condition: service_healthy
+    restart: unless-stopped
+
 volumes:
   rabbitmq_data:
     driver: local
+  maven-cache-food:
+  maven-cache-financial:
+  maven-cache-transportation:
+  maven-cache-consent:
 
 networks:
   message-queue-network:

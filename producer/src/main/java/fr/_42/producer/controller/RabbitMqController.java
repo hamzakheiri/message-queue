@@ -17,7 +17,7 @@ public class RabbitMqController {
 
     @GetMapping("/send")
     public String sendMessage() {
-        rabbitTemplate.convertAndSend(RabbitmqConfig.Test_Queue, "Hello RabbitMQ!");
+//        rabbitTemplate.convertAndSend(RabbitmqConfig.Test_Queue, "Hello RabbitMQ!");
         return "Message sent";
     }
 
