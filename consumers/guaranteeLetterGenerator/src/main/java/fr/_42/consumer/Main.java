@@ -17,9 +17,9 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 public class Main {
-    private static final String QUEUE_NAME = "food_application_queue";
-    private static final String HOST = "localhost";
-    private static final String OUTPUT_DIR = "output/food_applications";
+    private static final String QUEUE_NAME = "guarantee_letter_queue";
+    private static final String HOST = System.getenv().getOrDefault("RABBITMQ_HOST", "localhost");
+    private static final String OUTPUT_DIR = "output/guarantee_letter";
     private static final ObjectMapper objectMapper = new ObjectMapper();
 
     public static void main(String[] args) throws Exception {
@@ -49,7 +49,8 @@ public class Main {
             }
         };
 
-        channel.basicConsume(QUEUE_NAME, true, deliverCallback, consumerTag -> {});
+        channel.basicConsume(QUEUE_NAME, true, deliverCallback, consumerTag -> {
+        });
     }
 
     private static void createOutputDirectory() throws IOException {
@@ -62,10 +63,10 @@ public class Main {
 
     private static void generateDocument(StudentData student) throws IOException {
         String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss"));
-        String filename = String.format("%s/%s_food_application_%s.pdf",
-            OUTPUT_DIR,
-            student.getName().replace(" ", "_").toLowerCase(),
-            timestamp);
+        String filename = String.format("%s/%s_guarantee_letter_%s.pdf",
+                OUTPUT_DIR,
+                student.getName().replace(" ", "_").toLowerCase(),
+                timestamp);
 
         try (PDDocument document = new PDDocument()) {
             PDPage page = new PDPage();
@@ -76,7 +77,7 @@ public class Main {
                 contentStream.beginText();
                 contentStream.setFont(new PDType1Font(Standard14Fonts.FontName.HELVETICA_BOLD), 16);
                 contentStream.newLineAtOffset(50, 750);
-                contentStream.showText("FOOD ASSISTANCE APPLICATION");
+                contentStream.showText("GUARANTEE LETTER");
                 contentStream.endText();
 
                 contentStream.beginText();
@@ -94,10 +95,10 @@ public class Main {
                 contentStream.newLine();
                 contentStream.newLine();
                 contentStream.showText("Application Date: " +
-                    LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
+                        LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
                 contentStream.newLine();
                 contentStream.newLine();
-                contentStream.showText("This student has applied for food assistance.");
+                contentStream.showText("This student has applied for guarantee letter.");
                 contentStream.newLine();
                 contentStream.showText("Please review and process accordingly.");
 

@@ -52,6 +52,11 @@ Quick reference to all documentation files in this project.
 | Document | Location | Description |
 |----------|----------|-------------|
 | Quick Start Guide | [guides/QUICK_START.md](guides/QUICK_START.md) | Getting started, troubleshooting, workflow |
+| RabbitMQ Concepts | [guides/RABBITMQ_CONCEPTS.md](guides/RABBITMQ_CONCEPTS.md) | Core concepts: Exchanges, Queues, Bindings |
+| Spring Boot Setup | [guides/SPRING_RABBITMQ_SETUP.md](guides/SPRING_RABBITMQ_SETUP.md) | Configuring Spring Boot Producer |
+| Consumer Setup | [guides/CONSUMER_SETUP.md](guides/CONSUMER_SETUP.md) | Creating Java Console Consumers |
+| Docker Consumers | [guides/DOCKER_CONSUMERS.md](guides/DOCKER_CONSUMERS.md) | Dockerizing Consumers |
+| Project Roadmap | [guides/PROJECT_ROADMAP.md](guides/PROJECT_ROADMAP.md) | Remaining steps and progress |
 
 **Topics Covered:**
 - RabbitMQ setup and access
@@ -59,6 +64,7 @@ Quick reference to all documentation files in this project.
 - Expected system behavior
 - Troubleshooting tips
 - Development workflow
+- Core concepts and configuration
 
 ---
 

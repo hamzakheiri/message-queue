@@ -43,6 +43,26 @@ Contains how-to guides and quick references.
   - Development workflow
   - Next steps
 
+- **[RABBITMQ_CONCEPTS.md](guides/RABBITMQ_CONCEPTS.md)**
+  - Core concepts: Exchanges, Queues, Bindings
+  - Visual diagrams and analogies
+
+- **[SPRING_RABBITMQ_SETUP.md](guides/SPRING_RABBITMQ_SETUP.md)**
+  - Configuring Spring Boot Producer
+  - Code examples
+
+- **[CONSUMER_SETUP.md](guides/CONSUMER_SETUP.md)**
+  - Creating Java Console Consumers
+  - Step-by-step guide
+
+- **[DOCKER_CONSUMERS.md](guides/DOCKER_CONSUMERS.md)**
+  - Dockerizing Consumers
+  - Docker Compose integration
+
+- **[PROJECT_ROADMAP.md](guides/PROJECT_ROADMAP.md)**
+  - Remaining steps and progress
+  - Task tracking
+
 ---
 
 ## 🎯 Quick Navigation

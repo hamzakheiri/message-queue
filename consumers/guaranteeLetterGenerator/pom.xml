@@ -6,7 +6,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>fr._42</groupId>
-    <artifactId>foodApplicationGenerator</artifactId>
+    <artifactId>guarantee-letter-generator</artifactId>
     <version>1.0-SNAPSHOT</version>
     <properties>
         <maven.compiler.source>17</maven.compiler.source>

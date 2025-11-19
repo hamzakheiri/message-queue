@@ -119,9 +119,72 @@ services:
     container_name: consent-consumer
     working_dir: /app
     volumes:
-      - ./consumers/ConsentGenerator:/app
+      - ./consumers/consentGenerator:/app
       - ./output:/app/output
       - maven-cache-consent:/home/maven/.m2
+    command: mvn compile exec:java -Dexec.mainClass="fr._42.consumer.Main"
+    environment:
+      - RABBITMQ_HOST=rabbitmq
+      - MAVEN_CONFIG=/home/maven/.m2
+    networks:
+      - message-queue-network
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      producer:
+        condition: service_healthy
+    restart: unless-stopped
+
+  guarantee-letter-consumer:
+    image: maven:3.9-eclipse-temurin-17
+    container_name: guarantee-letter-consumer
+    working_dir: /app
+    volumes:
+      - ./consumers/guaranteeLetterGenerator:/app
+      - ./output:/app/output
+      - maven-cache-guarantee-letter:/home/maven/.m2
+    command: mvn compile exec:java -Dexec.mainClass="fr._42.consumer.Main"
+    environment:
+      - RABBITMQ_HOST=rabbitmq
+      - MAVEN_CONFIG=/home/maven/.m2
+    networks:
+      - message-queue-network
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      producer:
+        condition: service_healthy
+    restart: unless-stopped
+
+  grant-application-consumer:
+    image: maven:3.9-eclipse-temurin-17
+    container_name: grant-application-consumer
+    working_dir: /app
+    volumes:
+      - ./consumers/grantApplicationGenerator:/app
+      - ./output:/app/output
+      - maven-cache-grant-application:/home/maven/.m2
+    command: mvn compile exec:java -Dexec.mainClass="fr._42.consumer.Main"
+    environment:
+      - RABBITMQ_HOST=rabbitmq
+      - MAVEN_CONFIG=/home/maven/.m2
+    networks:
+      - message-queue-network
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      producer:
+        condition: service_healthy
+    restart: unless-stopped
+
+  grant-contract-consumer:
+    image: maven:3.9-eclipse-temurin-17
+    container_name: grant-contract-consumer
+    working_dir: /app
+    volumes:
+      - ./consumers/grantContractGenerator:/app
+      - ./output:/app/output
+      - maven-cache-grant-contract:/home/maven/.m2
     command: mvn compile exec:java -Dexec.mainClass="fr._42.consumer.Main"
     environment:
       - RABBITMQ_HOST=rabbitmq
@@ -142,8 +205,10 @@ volumes:
   maven-cache-financial:
   maven-cache-transportation:
   maven-cache-consent:
+  maven-cache-guarantee-letter:
+  maven-cache-grant-application:
+  maven-cache-grant-contract:
 
 networks:
   message-queue-network:
     driver: bridge
-

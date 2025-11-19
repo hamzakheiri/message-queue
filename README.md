@@ -4,7 +4,7 @@ A distributed document generation system using RabbitMQ message broker to genera
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### 1. Start RabbitMQ
 ```bash
@@ -25,7 +25,7 @@ docker-compose ps
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 message-queue/
@@ -55,23 +55,29 @@ message-queue/
 
 ---
 
-## 📚 Documentation
+## Documentation
 
 **All documentation is organized in the [`docs/`](docs/) directory.**
 
 ### Quick Links
-- 📋 [Documentation Index](docs/INDEX.md) - Quick reference to all docs
-- 📖 [Full Documentation](docs/README.md) - Complete documentation overview
-- 🚀 [Quick Start Guide](docs/guides/QUICK_START.md) - Get started quickly
+- [Documentation Index](docs/INDEX.md) - Quick reference to all docs
+- [Full Documentation](docs/README.md) - Complete documentation overview
+- [Quick Start Guide](docs/guides/QUICK_START.md) - Get started quickly
 
 ### By Category
 - **Architecture**: [System Architecture](docs/architecture/SYSTEM_ARCHITECTURE.md) - Complete data flow and component design
 - **Templates**: [Document Templates](docs/templates/DOCUMENT_TEMPLATES.md) - All 7 document templates with examples
-- **Guides**: [Quick Start](docs/guides/QUICK_START.md) - Setup and workflow
+- **Guides**:
+  - [Quick Start](docs/guides/QUICK_START.md)
+  - [RabbitMQ Concepts](docs/guides/RABBITMQ_CONCEPTS.md)
+  - [Spring Boot Setup](docs/guides/SPRING_RABBITMQ_SETUP.md)
+  - [Consumer Setup](docs/guides/CONSUMER_SETUP.md)
+  - [Docker Consumers](docs/guides/DOCKER_CONSUMERS.md)
+  - [Project Roadmap](docs/guides/PROJECT_ROADMAP.md)
 
 ---
 
-## 🎯 System Overview
+## System Overview
 
 ### Components
 1. **Producer**: Spring Boot web application for student data input
@@ -93,23 +99,23 @@ message-queue/
 
 ---
 
-## 🛠️ Development Status
+## Development Status
 
-- ✅ RabbitMQ setup
-- ✅ Documentation
-- ⬜ Producer application
-- ⬜ Consumer applications
-- ⬜ Testing
+- [x] RabbitMQ setup
+- [x] Documentation
+- [ ] Producer application
+- [ ] Consumer applications
+- [ ] Testing
 
 ---
 
-## 📖 Learn More
+## Learn More
 
 For detailed information, see the [documentation](docs/) directory.
 
 ---
 
-## 🐳 Docker Commands
+## Docker Commands
 
 ```bash
 # Start RabbitMQ
@@ -129,8 +135,3 @@ docker-compose down -v
 ```
 
 ---
-
-## 📝 License
-
-Educational project for learning RabbitMQ and message-driven architecture.
-
